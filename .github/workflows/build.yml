@@ -1,0 +1,17 @@
+name: Build Vexar Powers
+　　on: workflow_dispatch
+　　jobs:
+　　build:
+　　runs-on: ubuntu-22.04
+　　steps:
+　　- uses: actions/setup-java@v4
+　　with:
+　　distribution: temurin
+　　java-version: '8'
+　　- name: Dosyalari olustur
+　　run: |
+　　mkdir -p src/main/java/com/vexar/powers src/main/resources src/main/resources/assets/vexarpowers/lang src/main/resources/assets/vexarpowers/models/item src/main/resources/assets/vexarpowers/textures/items
+　　cat > build.gradle << 'EOF'
+　　buildscript {
+　　repositories {
+　　mavenCentral
